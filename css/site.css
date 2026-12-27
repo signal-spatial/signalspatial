@@ -399,6 +399,115 @@ h2 {
   margin: 0 0 0.5rem;
 }
 
+.services .lede + .lede {
+  margin-top: 0.85rem;
+}
+
+.service-list {
+  display: grid;
+  gap: 1px;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ss-mist);
+  border: 1px solid var(--ss-mist);
+}
+
+.service-list li {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 1.35rem 1.25rem 1.45rem;
+  background: var(--ss-white);
+}
+
+.service-list h3 {
+  margin: 0;
+  color: var(--ss-navy);
+  font-size: 1.35rem;
+}
+
+.service-list p {
+  margin: 0;
+  color: var(--ss-graphite);
+}
+
+.service-meta {
+  margin-top: 0.35rem;
+  color: var(--ss-gold);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.service-meta a {
+  color: var(--ss-gold);
+  text-decoration: none;
+}
+
+.service-meta a:hover {
+  color: var(--ss-navy);
+  text-decoration: underline;
+}
+
+.sample-map {
+  margin: 2.5rem 0 0;
+}
+
+.sample-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.sample-map-head h3 {
+  margin: 0;
+  color: var(--ss-navy);
+  font-size: 1.45rem;
+}
+
+.sample-badge {
+  margin: 0;
+  padding: 0.18rem 0.55rem;
+  background: var(--ss-navy);
+  color: var(--ss-yellow);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sample-map-figure {
+  display: block;
+  background: var(--ss-night);
+  border: 1px solid var(--ss-mist);
+}
+
+.sample-map-figure img {
+  display: block;
+  width: 100%;
+}
+
+.sample-map figcaption {
+  margin-top: 0.9rem;
+  color: var(--ss-slate);
+  font-size: 1rem;
+}
+
+.sample-map figcaption p {
+  margin: 0 0 0.7rem;
+}
+
+.sample-map figcaption strong {
+  color: var(--ss-navy);
+}
+
+.sample-sources {
+  font-size: 0.95rem;
+}
+
 .site-footer {
   margin-top: 4.5rem;
   background: var(--ss-night);
@@ -440,6 +549,12 @@ h2 {
   color: var(--ss-yellow);
 }
 
+@media (max-width: 799px) {
+  html {
+    scroll-padding-top: 9rem;
+  }
+}
+
 @media (min-width: 800px) {
   .work-layout {
     grid-template-columns: minmax(16rem, 0.7fr) 1.4fr;
@@ -449,6 +564,10 @@ h2 {
 
   .mission {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .service-list {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

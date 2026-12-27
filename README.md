@@ -1,6 +1,26 @@
 # signalspatial
 
-Website
+Website for [signalspatial.com](https://signalspatial.com/).
+
+## Cloudflare Pages
+
+This is a static HTML site. Cloudflare Pages should publish the `dist/` folder produced by the build script.
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | None |
+| Build command | `bash scripts/build_site.sh` |
+| Build output directory | `dist` |
+| Root directory | `/` (repository root) |
+
+The source files also work if Pages is pointed at the repository root with a blank build command. Prefer `dist/` so Python logo-build files and agent docs are not published.
+
+Local check:
+
+```sh
+bash scripts/build_site.sh
+python3 -m http.server 8080 --directory dist
+```
 
 ## Logo
 
