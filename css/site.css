@@ -530,6 +530,26 @@ h2 {
   color: var(--ss-mist);
 }
 
+.site-footer .footer-phone {
+  margin: -0.55rem 0 1.1rem;
+}
+
+.site-footer .footer-phone a {
+  color: var(--ss-mist);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-footer .footer-phone a:hover {
+  color: var(--ss-yellow);
+  text-decoration: underline;
+}
+
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+
 .connect {
   display: flex;
   flex-wrap: wrap;
