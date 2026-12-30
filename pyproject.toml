@@ -11,5 +11,15 @@ dependencies = [
     "scipy==1.17.1",
 ]
 
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+# Cloudflare Pages runs `pip install .` when it sees pyproject.toml.
+# This repo is a static site, not an installable Python package.
+[tool.setuptools]
+packages = []
+py-modules = []
+
 [tool.uv]
 package = false
