@@ -116,21 +116,24 @@ logo_font_present() {
 }
 
 install_system_packages() {
-  local packages=()
   if ! command -v python3 >/dev/null 2>&1; then
-    packages+=(python3)
+    if ! command -v apt-get >/dev/null 2>&1; then
+      echo "python3 is required and apt-get is unavailable." >&2
+      exit 1
+    fi
+    apt_install python3
   fi
-  if ! logo_font_present; then
-    packages+=(fonts-inter)
-  fi
-  if [[ "${#packages[@]}" -eq 0 ]]; then
+
+  if logo_font_present; then
     return 0
   fi
   if ! command -v apt-get >/dev/null 2>&1; then
-    echo "Missing packages (${packages[*]}) and apt-get is unavailable." >&2
-    exit 1
+    echo "Inter Medium is not installed. Logo rebuild needs that font." >&2
+    return 0
   fi
-  apt_install "${packages[@]}"
+  if ! apt_install fonts-inter; then
+    echo "Could not install fonts-inter. Site setup will continue; logo rebuild needs Inter Medium." >&2
+  fi
 }
 
 need_cmd bash
