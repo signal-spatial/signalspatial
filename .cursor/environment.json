@@ -1,0 +1,12 @@
+{
+  "name": "signalspatial",
+  "user": "ubuntu",
+  "install": "[ ! -d '/agent/repos/signalspatial' ] || cd '/agent/repos/signalspatial' || exit $?\nbash scripts/setup.sh",
+  "start": "[ ! -d '/agent/repos/signalspatial' ] || cd '/agent/repos/signalspatial' || exit $?\nbash scripts/preview.sh",
+  "ports": [
+    {
+      "name": "preview",
+      "port": 8080
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[project]
+name = "signalspatial"
+version = "0.0.0"
+description = "Logo build tooling for the signalspatial website"
+requires-python = "==3.13.*"
+dependencies = [
+    "fonttools==4.69.1",
+    "matplotlib==3.11.2",
+    "numpy==2.4.6",
+    "pillow==13.0.0",
+    "scipy==1.17.1",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+# Cloudflare Pages runs `pip install .` when it sees pyproject.toml.
+# This repo is a static site, not an installable Python package.
+[tool.setuptools]
+packages = []
+py-modules = []
+
+[tool.uv]
+package = false

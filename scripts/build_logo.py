@@ -7,13 +7,14 @@ broad filled terraces, a soft shadow under each step, and a faint grid on
 the lowest board. The meander is rotated so it stands upright, on a warm
 black ground.
 
-Needs numpy, scipy, pillow, matplotlib, and fontTools. The script requests public
-AWS terrain tiles. Behind a Zscaler proxy, point Python at the local
-certificate bundle rather than disabling TLS verification.
+Needs numpy, scipy, pillow, matplotlib, and fontTools, installed with uv from
+pyproject.toml. The script requests public AWS terrain tiles. Behind a Zscaler
+proxy, point Python at the local certificate bundle rather than disabling TLS
+verification.
 
 Rebuild from the repo root:
 
-    python scripts/build_logo.py
+    uv run python scripts/build_logo.py
 """
 
 from __future__ import annotations
@@ -129,6 +130,7 @@ PALETTE = np.array([
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/macos/Inter-Medium.ttf",
     "/usr/share/fonts/truetype/inter/Inter-Medium.ttf",
+    "/usr/share/fonts/opentype/inter/Inter-Medium.otf",
     "/Library/Fonts/Inter-Medium.ttf",
     str(Path.home() / "Library/Fonts/Inter-Medium.ttf"),
 ]
