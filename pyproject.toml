@@ -1,0 +1,15 @@
+[project]
+name = "signalspatial"
+version = "0.0.0"
+description = "Logo build tooling for the signalspatial website"
+requires-python = "==3.13.*"
+dependencies = [
+    "fonttools==4.69.1",
+    "matplotlib==3.11.2",
+    "numpy==2.4.6",
+    "pillow==13.0.0",
+    "scipy==1.17.1",
+]
+
+[tool.uv]
+package = false

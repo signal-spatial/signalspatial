@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up the shared toolchain
+        run: bash scripts/setup.sh
+
+      - name: Build the static site
+        run: bash scripts/build_site.sh
+
+      - name: Check HTML and internal links
+        run: python3 scripts/check_site.py --dist dist
