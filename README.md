@@ -92,5 +92,7 @@ The mark is the Tennessee River Gorge below Signal Mountain, built as stacked re
 The script runs on Python 3.13. Direct dependencies are pinned in `pyproject.toml` and locked in `uv.lock`. After `bash scripts/setup.sh`:
 
 ```sh
-uv run python scripts/build_logo.py
+.venv/bin/python scripts/build_logo.py
 ```
+
+That path works even when `uv` is installed in `~/.local/bin` and that directory is not on `PATH`.

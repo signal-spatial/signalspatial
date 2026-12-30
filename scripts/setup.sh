@@ -16,14 +16,21 @@ need_cmd() {
   fi
 }
 
-need_cmd bash
-need_cmd curl
-need_cmd tar
-need_cmd python3
-need_cmd sha256sum
-
 have_sudo() {
   command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1
+}
+
+apt_install() {
+  if [[ "$(id -u)" -eq 0 ]]; then
+    apt-get update -y
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$@"
+  elif have_sudo; then
+    sudo apt-get update -y
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$@"
+  else
+    echo "Need root or passwordless sudo to install: $*" >&2
+    return 1
+  fi
 }
 
 install_bin() {
@@ -87,9 +94,13 @@ install_uv() {
   rm -rf "$tmp"
   export PATH="$bindir:$HOME/.local/bin:/usr/local/bin:$PATH"
   hash -r
+
+  if [[ "$bindir" == "$HOME/.local/bin" ]]; then
+    echo "Installed uv into $HOME/.local/bin. Add that directory to PATH, or use .venv/bin/python."
+  fi
 }
 
-install_logo_font() {
+logo_font_present() {
   local candidates=(
     "/usr/share/fonts/truetype/inter/Inter-Medium.ttf"
     "/usr/share/fonts/truetype/macos/Inter-Medium.ttf"
@@ -101,24 +112,36 @@ install_logo_font() {
       return 0
     fi
   done
-
-  if ! command -v apt-get >/dev/null 2>&1; then
-    echo "Inter Medium is not installed. Logo rebuild needs that font." >&2
-    return 0
-  fi
-
-  if [[ "$(id -u)" -eq 0 ]]; then
-    apt-get update -y
-    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends fonts-inter
-  elif have_sudo; then
-    sudo apt-get update -y
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends fonts-inter
-  else
-    echo "Inter Medium is not installed and apt-get needs root or sudo." >&2
-  fi
+  return 1
 }
 
+install_system_packages() {
+  local packages=()
+  if ! command -v python3 >/dev/null 2>&1; then
+    packages+=(python3)
+  fi
+  if ! logo_font_present; then
+    packages+=(fonts-inter)
+  fi
+  if [[ "${#packages[@]}" -eq 0 ]]; then
+    return 0
+  fi
+  if ! command -v apt-get >/dev/null 2>&1; then
+    echo "Missing packages (${packages[*]}) and apt-get is unavailable." >&2
+    exit 1
+  fi
+  apt_install "${packages[@]}"
+}
+
+need_cmd bash
+need_cmd curl
+need_cmd tar
+need_cmd sha256sum
+
 export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
+install_system_packages
+need_cmd python3
+
 install_uv
 need_cmd uv
 
@@ -127,9 +150,8 @@ if [[ "$(uv_version)" != "$UV_VERSION" ]]; then
   exit 1
 fi
 
-install_logo_font
-
 uv python install "$PYTHON_VERSION"
 uv sync --frozen --python "$PYTHON_VERSION"
 
 echo "Setup complete with uv ${UV_VERSION} and Python ${PYTHON_VERSION}."
+echo "Rebuild the logo with: .venv/bin/python scripts/build_logo.py"

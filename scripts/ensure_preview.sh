@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the site preview in the background if it is not already serving.
+# Rebuild the site and start the preview in the background if needed.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -9,7 +9,7 @@ PORT="${PORT:-8080}"
 LOG="${PREVIEW_LOG:-/tmp/signalspatial-preview.log}"
 
 if command -v curl >/dev/null 2>&1 && curl -fsS "http://127.0.0.1:${PORT}/" >/dev/null 2>&1; then
-  echo "Preview already running at http://127.0.0.1:${PORT}/"
+  bash "$ROOT/scripts/preview.sh"
   exit 0
 fi
 
